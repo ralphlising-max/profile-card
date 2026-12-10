@@ -18,12 +18,12 @@ const SCHOOL = "CVSU Indang Main Campus";
 const ONLINE_IMAGE = "https://picsum.photos/id/1015/800/400";
 
 const HOBBIES = [
-  "Playing mobile and PC games",
-  "Watching movies and tech documentaries",
-  "Learning React Native and web development",
-  "Basketball every weekend",
-  "Listening to OPM playlists",
-  "Tinkering with Arduino and sensors",
+  "Biking",
+  "Jogging",
+  "Beach trips",
+  "Helping with household chores",
+  "Eating good food (fried chicken included!)",
+  "Learning React Native",
 ];
 
 export default function App() {
@@ -63,19 +63,22 @@ function ProfileScreen() {
         <View style={styles.card}>
           <Text style={styles.sectionTitle}>About Me</Text>
           <Text style={styles.bio}>
-            I am a third-year BS Information Technology student at Cavite State
-            University – Indang Main Campus. I enjoy building simple, useful
-            apps. I started with plain HTML and CSS on the web,
-            and I am now learning React Native so I can publish the same ideas
-            as mobile applications. Outside of school I spend my time playing
-            basketball, watching movies, and experimenting with small
-            electronics projects such as ultrasonic parking sensors and
-            temperature monitors. My goal this semester is to become
-            comfortable with React Native components, Flexbox layout, and
-            connecting an app to a simple back end so that I can finish a
-            capstone project that actually solves a problem in our community.
-            When I am not coding, I usually help my classmates debug their
-            activities, which is also how I learn the most.
+            Hello! I am Ralph Anthony Lising, a third-year BS Information
+            Technology student at Cavite State University – Indang Main Campus.
+            I enjoy building simple, useful apps. I started with plain HTML and
+            CSS on the web, and I am now learning React Native so I can publish
+            the same ideas as mobile applications.
+            {"\n\n"}
+            When I am not coding, I usually go biking or jogging to clear my
+            head, or spend a quiet afternoon at the beach to relax. At home, I
+            like helping with the household chores because it gives me a good
+            break from the screen. I also enjoy good food — nothing beats fried
+            chicken after a long day. I am always happy to help my classmates
+            with their activities and to debug their code, which is also how I
+            learn the most. My goal this semester is to become comfortable with
+            React Native components, Flexbox layout, and connecting an app to a
+            simple back end so that I can finish a capstone project that
+            actually solves a problem in our community.
           </Text>
         </View>
 
