@@ -12,9 +12,9 @@ import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 // ---------------------------------------------------------------
 // Change these to your own details
 // ---------------------------------------------------------------
-const NAME = "Juan Dela Cruz";
-const COURSE = "BS Information Technology – 3A";
-const SCHOOL = "Cavite State University";
+const NAME = "Ralph Anthony Lising";
+const COURSE = "BSIT";
+const SCHOOL = "CVSU Indang Main Campus";
 const ONLINE_IMAGE = "https://picsum.photos/id/1015/800/400";
 
 const HOBBIES = [
@@ -63,8 +63,9 @@ function ProfileScreen() {
         <View style={styles.card}>
           <Text style={styles.sectionTitle}>About Me</Text>
           <Text style={styles.bio}>
-            I am a third-year Information Technology student who enjoys building
-            simple, useful apps. I started with plain HTML and CSS on the web,
+            I am a third-year BS Information Technology student at Cavite State
+            University – Indang Main Campus. I enjoy building simple, useful
+            apps. I started with plain HTML and CSS on the web,
             and I am now learning React Native so I can publish the same ideas
             as mobile applications. Outside of school I spend my time playing
             basketball, watching movies, and experimenting with small
