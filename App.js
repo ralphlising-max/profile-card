@@ -58,7 +58,8 @@ function ProfileScreen() {
       <ScrollView
         style={styles.body}
         contentContainerStyle={styles.bodyContent}
-        showsVerticalScrollIndicator={false}
+        showsVerticalScrollIndicator={true}
+        persistentScrollbar={true}
       >
         <View style={styles.card}>
           <Text style={styles.sectionTitle}>About Me</Text>
