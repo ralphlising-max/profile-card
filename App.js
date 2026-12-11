@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import {
   View,
   Text,
@@ -37,6 +37,31 @@ export default function App() {
 }
 
 function ProfileScreen() {
+  // Measurements used to draw the custom scrollbar
+  const [contentHeight, setContentHeight] = useState(0);
+  const [visibleHeight, setVisibleHeight] = useState(0);
+  const [scrollY, setScrollY] = useState(0);
+  const [trackHeight, setTrackHeight] = useState(0);
+
+  const canScroll = contentHeight > visibleHeight + 1;
+  const visibleRatio = contentHeight > 0 ? Math.min(visibleHeight / contentHeight, 1) : 1;
+  const thumbHeight = Math.max(trackHeight * visibleRatio, 36);
+  const maxThumbY = Math.max(trackHeight - thumbHeight, 0);
+  const maxScroll = Math.max(contentHeight - visibleHeight, 1);
+  const thumbY = canScroll ? (scrollY / maxScroll) * maxThumbY : 0;
+
+  const handleScroll = (event) => {
+    setScrollY(event.nativeEvent.contentOffset.y);
+  };
+
+  const handleLayout = (event) => {
+    setVisibleHeight(event.nativeEvent.layout.height);
+  };
+
+  const handleContentSizeChange = (width, height) => {
+    setContentHeight(height);
+  };
+
   return (
     // SafeAreaView keeps the content away from the notch / status bar.
     <SafeAreaView style={styles.safeArea} edges={["top", "bottom"]}>
@@ -55,55 +80,77 @@ function ProfileScreen() {
       </View>
 
       {/* ---------- BODY (scrollable) ---------- */}
-      <ScrollView
-        style={styles.body}
-        contentContainerStyle={styles.bodyContent}
-        showsVerticalScrollIndicator={true}
-        persistentScrollbar={true}
-      >
-        <View style={styles.card}>
-          <Text style={styles.sectionTitle}>About Me</Text>
-          <Text style={styles.bio}>
-            Hello! I am Ralph Anthony Lising, a third-year BS Information
-            Technology student at Cavite State University – Indang Main Campus.
-            I enjoy building simple, useful apps. I started with plain HTML and
-            CSS on the web, and I am now learning React Native so I can publish
-            the same ideas as mobile applications.
-            {"\n\n"}
-            When I am not coding, I usually go biking or jogging to clear my
-            head, or spend a quiet afternoon at the beach to relax. At home, I
-            like helping with the household chores because it gives me a good
-            break from the screen. I also enjoy good food — nothing beats fried
-            chicken after a long day. I am always happy to help my classmates
-            with their activities and to debug their code, which is also how I
-            learn the most. My goal this semester is to become comfortable with
-            React Native components, Flexbox layout, and connecting an app to a
-            simple back end so that I can finish a capstone project that
-            actually solves a problem in our community.
-          </Text>
-        </View>
+      <View style={styles.body}>
+        <ScrollView
+          style={styles.scrollView}
+          contentContainerStyle={styles.bodyContent}
+          onScroll={handleScroll}
+          onLayout={handleLayout}
+          onContentSizeChange={handleContentSizeChange}
+          scrollEventThrottle={16}
+          showsVerticalScrollIndicator={false}
+        >
+          <View style={styles.card}>
+            <Text style={styles.sectionTitle}>About Me</Text>
+            <Text style={styles.bio}>
+              Hello! I am Ralph Anthony Lising, a third-year BS Information
+              Technology student at Cavite State University – Indang Main
+              Campus. I enjoy building simple, useful apps. I started with plain
+              HTML and CSS on the web, and I am now learning React Native so I
+              can publish the same ideas as mobile applications.
+              {"\n\n"}
+              When I am not coding, I usually go biking or jogging to clear my
+              head, or spend a quiet afternoon at the beach to relax. At home, I
+              like helping with the household chores because it gives me a good
+              break from the screen. I also enjoy good food — nothing beats
+              fried chicken after a long day. I am always happy to help my
+              classmates with their activities and to debug their code, which is
+              also how I learn the most. My goal this semester is to become
+              comfortable with React Native components, Flexbox layout, and
+              connecting an app to a simple back end so that I can finish a
+              capstone project that actually solves a problem in our community.
+            </Text>
+          </View>
 
-        <View style={styles.card}>
-          <Text style={styles.sectionTitle}>Online Image</Text>
-          {/* Online images need an explicit width and height */}
-          <Image source={{ uri: ONLINE_IMAGE }} style={styles.banner} />
-          <Text style={styles.caption}>
-            Loaded from a URL using source=&#123;&#123; uri: "..." &#125;&#125;
-          </Text>
-        </View>
+          <View style={styles.card}>
+            <Text style={styles.sectionTitle}>Online Image</Text>
+            {/* Online images need an explicit width and height */}
+            <Image source={{ uri: ONLINE_IMAGE }} style={styles.banner} />
+            <Text style={styles.caption}>
+              Loaded from a URL using source=&#123;&#123; uri: "..." &#125;&#125;
+            </Text>
+          </View>
 
-        <View style={styles.card}>
-          <Text style={styles.sectionTitle}>Hobbies</Text>
-          {HOBBIES.map((hobby, index) => (
-            <View key={hobby} style={styles.hobbyRow}>
-              <Text style={styles.hobbyNumber}>{index + 1}</Text>
-              <Text style={styles.hobbyText}>{hobby}</Text>
-            </View>
-          ))}
-        </View>
+          <View style={styles.card}>
+            <Text style={styles.sectionTitle}>Hobbies</Text>
+            {HOBBIES.map((hobby, index) => (
+              <View key={hobby} style={styles.hobbyRow}>
+                <Text style={styles.hobbyNumber}>{index + 1}</Text>
+                <Text style={styles.hobbyText}>{hobby}</Text>
+              </View>
+            ))}
+          </View>
 
-        <Text style={styles.endNote}>— end of profile —</Text>
-      </ScrollView>
+          <Text style={styles.endNote}>— end of profile —</Text>
+        </ScrollView>
+
+        {/* Custom scrollbar: a plain View, so it is visible on Android,
+            iOS and the web (React Native Web ignores the native indicator). */}
+        <View
+          style={[styles.scrollbar, !canScroll && styles.scrollbarHidden]}
+          onLayout={(event) => setTrackHeight(event.nativeEvent.layout.height)}
+          pointerEvents="none"
+        >
+          {canScroll && trackHeight > 0 && (
+            <View
+              style={[
+                styles.scrollThumb,
+                { height: thumbHeight, transform: [{ translateY: thumbY }] },
+              ]}
+            />
+          )}
+        </View>
+      </View>
 
       {/* ---------- FOOTER ---------- */}
       <View style={styles.footer}>
@@ -124,6 +171,8 @@ const COLORS = {
   card: "#FFFFFF",
   text: "#0F172A",
   muted: "#64748B",
+  scrollTrack: "#E2E8F0",
+  scrollThumb: "#94A3B8",
 };
 
 // ---------------------------------------------------------------
@@ -169,9 +218,30 @@ const styles = StyleSheet.create({
     flex: 1,
     backgroundColor: COLORS.background,
   },
+  scrollView: {
+    flex: 1,
+  },
   bodyContent: {
     padding: 16,
+    paddingRight: 26,        // leave room for the scrollbar
     paddingBottom: 24,
+  },
+  scrollbar: {
+    position: "absolute",
+    top: 8,
+    bottom: 8,
+    right: 5,
+    width: 6,
+    borderRadius: 3,
+    backgroundColor: COLORS.scrollTrack,
+  },
+  scrollbarHidden: {
+    backgroundColor: "transparent",
+  },
+  scrollThumb: {
+    width: 6,
+    borderRadius: 3,
+    backgroundColor: COLORS.scrollThumb,
   },
   card: {
     backgroundColor: COLORS.card,
