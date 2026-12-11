@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import {
   View,
   Text,
@@ -6,6 +6,7 @@ import {
   ScrollView,
   StatusBar,
   StyleSheet,
+  PanResponder,
 } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
 
@@ -62,6 +63,57 @@ function ProfileScreen() {
     setContentHeight(height);
   };
 
+  // ----------------------------------------------------------------
+  // The scrollbar is draggable: PanResponder moves the thumb, and the
+  // ScrollView follows with scrollTo().
+  // ----------------------------------------------------------------
+  const scrollRef = useRef(null);
+  const dragStart = useRef(0);
+
+  // Latest numbers, read inside the gesture handlers
+  const metrics = useRef({});
+  metrics.current = { maxScroll, maxThumbY, thumbHeight };
+
+  const scrollToThumb = (thumbTop) => {
+    const m = metrics.current;
+    const y =
+      m.maxThumbY > 0 ? (thumbTop / m.maxThumbY) * m.maxScroll : 0;
+    scrollRef.current?.scrollTo({ y, animated: false });
+  };
+
+  const clamp = (value, min, max) => Math.min(Math.max(value, min), max);
+
+  const scrollbarResponder = useRef(
+    PanResponder.create({
+      // Take every touch inside the bar area, both tap and drag
+      onStartShouldSetPanResponder: () => true,
+      onMoveShouldSetPanResponder: () => true,
+
+      // Tap or grab: centre the thumb on the finger
+      onPanResponderGrant: (event) => {
+        const m = metrics.current;
+        const thumbTop = clamp(
+          event.nativeEvent.locationY - m.thumbHeight / 2,
+          0,
+          m.maxThumbY
+        );
+        dragStart.current = thumbTop;
+        scrollToThumb(thumbTop);
+      },
+
+      // Drag: move the thumb by the gesture distance
+      onPanResponderMove: (event, gesture) => {
+        const m = metrics.current;
+        const thumbTop = clamp(
+          dragStart.current + gesture.dy,
+          0,
+          m.maxThumbY
+        );
+        scrollToThumb(thumbTop);
+      },
+    })
+  ).current;
+
   return (
     // SafeAreaView keeps the content away from the notch / status bar.
     <SafeAreaView style={styles.safeArea} edges={["top", "bottom"]}>
@@ -82,6 +134,7 @@ function ProfileScreen() {
       {/* ---------- BODY (scrollable) ---------- */}
       <View style={styles.body}>
         <ScrollView
+          ref={scrollRef}
           style={styles.scrollView}
           contentContainerStyle={styles.bodyContent}
           onScroll={handleScroll}
@@ -135,20 +188,24 @@ function ProfileScreen() {
         </ScrollView>
 
         {/* Custom scrollbar: a plain View, so it is visible on Android,
-            iOS and the web (React Native Web ignores the native indicator). */}
-        <View
-          style={[styles.scrollbar, !canScroll && styles.scrollbarHidden]}
-          onLayout={(event) => setTrackHeight(event.nativeEvent.layout.height)}
-          pointerEvents="none"
-        >
-          {canScroll && trackHeight > 0 && (
-            <View
-              style={[
-                styles.scrollThumb,
-                { height: thumbHeight, transform: [{ translateY: thumbY }] },
-              ]}
-            />
-          )}
+            iOS and the web (React Native Web ignores the native indicator).
+            It is also draggable — grab the thumb or tap the track. */}
+        <View style={styles.scrollTouchArea} {...scrollbarResponder.panHandlers}>
+          <View
+            style={[styles.scrollbar, !canScroll && styles.scrollbarHidden]}
+            onLayout={(event) =>
+              setTrackHeight(event.nativeEvent.layout.height)
+            }
+          >
+            {canScroll && trackHeight > 0 && (
+              <View
+                style={[
+                  styles.scrollThumb,
+                  { height: thumbHeight, transform: [{ translateY: thumbY }] },
+                ]}
+              />
+            )}
+          </View>
         </View>
       </View>
 
@@ -226,12 +283,18 @@ const styles = StyleSheet.create({
     paddingRight: 26,        // leave room for the scrollbar
     paddingBottom: 24,
   },
-  scrollbar: {
+  scrollTouchArea: {
     position: "absolute",
-    top: 8,
-    bottom: 8,
-    right: 5,
+    top: 0,
+    right: 0,
+    bottom: 0,
+    width: 24,               // wide enough to grab with a finger
+    alignItems: "center",
+  },
+  scrollbar: {
+    flex: 1,
     width: 6,
+    marginVertical: 8,
     borderRadius: 3,
     backgroundColor: COLORS.scrollTrack,
   },
