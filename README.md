@@ -19,6 +19,16 @@ scaffolded and installed** — you only need to change your details and run it.
 
 ---
 
+## Screenshots
+
+Taken on the phone in Expo Go:
+
+| Top of the screen | Scrolled content |
+|---|---|
+| ![Top of the screen](screenshots/screenshot-1.png) | ![Scrolled content](screenshots/screenshot-2.png) |
+
+---
+
 ## 1. Personalise it (5 minutes)
 
 Open `App.js` and edit the constants at the top:

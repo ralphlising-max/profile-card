@@ -280,7 +280,6 @@ const styles = StyleSheet.create({
   },
   bodyContent: {
     padding: 16,
-    paddingRight: 26,        // leave room for the scrollbar
     paddingBottom: 24,
   },
   scrollTouchArea: {
@@ -324,7 +323,7 @@ const styles = StyleSheet.create({
     fontSize: 14,
     lineHeight: 21,
     color: COLORS.muted,
-    textAlign: "justify",
+    textAlign: "left",      // "justify" clips text on some Android versions
   },
   banner: {
     width: "100%",
