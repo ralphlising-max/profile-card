@@ -1,6 +1,6 @@
 # Laboratory 6 — Answers to Questions
 
-**Name:** ______________________  **Course/Section:** ______________  **Date:** __________
+**Name:** Ralph Anthony Lising  **Course/Section:** BSIT 3-2  **Date:** 13/12/2026
 
 ---
 
