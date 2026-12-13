@@ -1,7 +1,4 @@
 # Laboratory 6 — Answers to Questions
-
-**Name:** Ralph Anthony Lising   **Course/Section:** BSIT 3-2   **Date:** 13/12/2026
-
 ---
 
 ## Q1. Why does React Native use `View` and `Text` instead of `div` and `p`?
